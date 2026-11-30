@@ -17,3 +17,11 @@ jobs:
         with:
           name: app
           path: android/app/build/outputs/apk/debug/app-debug.apk
+      - run: |
+          cd android
+          for i in 1 2 3 4; do
+            ./gradlew assembleDebug --no-daemon && exit 0
+            echo "Попытка $i не удалась, жду..."
+            sleep 60
+          done
+          exit 1
