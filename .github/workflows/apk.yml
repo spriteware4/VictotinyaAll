@@ -12,11 +12,6 @@ jobs:
       - run: npm install
       - run: npx cap add android
       - run: npx cap sync android
-      - run: cd android && ./gradlew assembleDebug
-      - uses: actions/upload-artifact@v4
-        with:
-          name: app
-          path: android/app/build/outputs/apk/debug/app-debug.apk
       - run: |
           cd android
           for i in 1 2 3 4; do
@@ -25,3 +20,7 @@ jobs:
             sleep 60
           done
           exit 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app
+          path: android/app/build/outputs/apk/debug/app-debug.apk
